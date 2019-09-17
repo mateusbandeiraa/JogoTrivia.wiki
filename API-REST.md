@@ -82,7 +82,7 @@ Usuario já cadastrado
 |-|-|-|-|
 |textoPergunta|Sim|||
 | tempoDisponivel |Sim||Em segundos|
-| tempoBonus |Não|||
+| tempoBonus |Não|0||
 | opcoes| Sim||Conjunto de 4 opções. Apenas uma delas deve ter o atributo ```correta: true```|
 
 * Opção

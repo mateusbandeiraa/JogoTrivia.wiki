@@ -41,7 +41,43 @@ E-mail inválido
 Usuario já cadastrado
 ```
 
-***
+## Autenticar Usuario
+* **Endpoint:** ```/usuarioService/autenticar```
+* **Método:** ```POST```
+### Parâmetros
+
+* Objeto JSON do usuário
+```JSON
+{
+    "hashSenha": "th3Sh1re",
+    "email": "gendelf@jogotrivia.trivia"
+}
+```
+|Parâmetro|Obrigatório|Padrão|Observação|
+|-|-|-|-|
+|hashSenha|Sim||Apesar do nome do campo ser **hash**Senha, o conteúdo deve ser enviado em plain text.|
+|email|Sim|||
+
+### Respostas
+* ```202 ACCEPTED``` Sucesso
+```JSON
+{
+    "usuario": {
+        "id": 18,
+        "nome": "GandalfTehGrey",
+        "email": "gendelf@jogotrivia.trivia",
+        "dataCadastro": 1568562701089,
+        "ativo": true
+    },
+    "token": "sfs46lrmj922hpl0bfmfslq1ad",
+    "dataCriacao": 1568776630979,
+    "dataExpiracao": 1568863030979
+}
+```
+* ```401 UNAUTHORISED``` E-mail não encontrado ou senha incorreta
+```JSON
+Usuário ou senha incorretos
+```
 
 # QuestaoService
 ## Cadastrar Questão
@@ -54,7 +90,6 @@ Usuario já cadastrado
 {
     "textoPergunta": "Quantos cocos uma andorinha carrega?",
     "tempoDisponivel": 10,
-    "tempoBonus": 5,
     "opcoes": [
         {
             "texto": "1",
@@ -82,7 +117,6 @@ Usuario já cadastrado
 |-|-|-|-|
 |textoPergunta|Sim|||
 | tempoDisponivel |Sim||Em segundos|
-| tempoBonus |Não|0|Em segundos|
 | opcoes| Sim||Conjunto de 4 opções. Apenas uma delas deve ter o atributo ```correta: true```|
 
 * Opção
@@ -136,7 +170,15 @@ Usuario já cadastrado
     }
 }
 ```
-* ```400 BAD REQUEST``` A questão precisa ter 4 opções
+* ```400 BAD REQUEST``` A questão tem mais de 1 opção correta
+```JSON
+A questão só pode ter 1 opção correta
+```
+* ```400 BAD REQUEST``` A questão tem 0 opções corretas
+```JSON
+A questão precisa ter uma opção correta
+```
+* ```400 BAD REQUEST``` Tem número de opções diferente de 4
 ```JSON
 A questão precisa ter 4 opções
 ```

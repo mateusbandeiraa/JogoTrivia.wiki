@@ -22,7 +22,7 @@ Os requests devem ser feitos através da API rest do JogoTrivia. Todos as URLs d
 |email|Sim|||
 
 ### Respostas
-* ```200 OK``` Sucesso
+* ```202 ACCEPTED``` Sucesso
 ```JSON
 {
     "id": 18,
@@ -32,6 +32,10 @@ Os requests devem ser feitos através da API rest do JogoTrivia. Todos as URLs d
     "ativo": true
 }
 ```
+* ```400 BAD REQUEST``` Nome nulo ou vazio
+```JSON
+Nome inválido
+```
 * ```400 BAD REQUEST``` E-mail inválido
 ```JSON
 E-mail inválido
@@ -39,6 +43,53 @@ E-mail inválido
 * ```400 BAD REQUEST``` Usuário já cadastrado
 ```JSON
 Usuario já cadastrado
+```
+
+## Atualizar Usuario
+* **Endpoint:** ```/usuarioService```
+* **Método:** ```PUT```
+### Parâmetros
+
+* Objeto JSON do usuário
+```JSON
+{
+    "id": 18,
+    "nome": "GandalfTehGrey",
+    "hashSenha": "th3Sh1re2",
+    "email": "gendelf@jogotrivia.trivia",
+    "ativo": true
+}
+```
+|Parâmetro|Obrigatório|Padrão|Observação|
+|-|-|-|-|
+|id|Sim|||
+|nome|Sim|||
+|hashSenha|Sim||Apesar do nome do campo ser **hash**Senha, o conteúdo deve ser enviado em plain text.|
+|email|Sim|||
+|ativo|Não|```false```||
+
+### Respostas
+* ```202 ACCEPTED``` Sucesso
+```JSON
+{
+    "id": 18,
+    "nome": "GandalfTehGrey",
+    "email": "gendelf@jogotrivia.trivia",
+    "dataCadastro": 1568562701089,
+    "ativo": true
+}
+```
+* ```400 BAD REQUEST``` ID inexistente
+```JSON
+Usuário não encontrado
+```
+* ```400 BAD REQUEST``` Nome nulo ou vazio
+```JSON
+Nome inválido
+```
+* ```400 BAD REQUEST``` E-mail inválido
+```JSON
+E-mail inválido
 ```
 
 ## Autenticar Usuario
@@ -128,7 +179,7 @@ Usuário ou senha incorretos
 | correta |Não|```false```|Identifica se é uma opção correta.|
 
 ### Respostas
-* ```200 OK``` Sucesso
+* ```202 ACCEPTED``` Sucesso
 ```JSON
 {
     "id": 1,
